@@ -4,7 +4,7 @@ A lightweight Node.js and Express task app, containerised with Docker, run with 
 
 **Docker Hub repository:** https://hub.docker.com/r/4thman/taskdock
 
-**Docker Hub image:** `4thman/taskdock:v2`
+**Docker Hub image:** [`4thman/taskdock:v2`](https://hub.docker.com/r/4thman/taskdock)
 
 ## Features
 - Add, complete and delete tasks, with a progress bar
