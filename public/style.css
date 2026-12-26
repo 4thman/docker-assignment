@@ -1,0 +1,51 @@
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  padding: 24px 16px;
+  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+  color: #e6edf7;
+  background: radial-gradient(circle at 20% 10%, #1d3a6e, #0b1020 65%);
+}
+
+.card {
+  width: 100%;
+  max-width: 480px;
+  padding: 28px;
+  background: rgba(255, 255, 255, .06);
+  border: 1px solid rgba(255, 255, 255, .12);
+  border-radius: 20px;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, .45);
+}
+
+h1 { font-size: 2rem; letter-spacing: -.02em; }
+h1 span { color: #38bdf8; }
+header p { margin: 4px 0 14px; color: #9fb0cc; }
+
+.progress { height: 6px; background: rgba(255,255,255,.1); border-radius: 99px; overflow: hidden; }
+#bar { height: 100%; width: 0; background: linear-gradient(90deg, #38bdf8, #34d399); transition: width .3s; }
+
+form { display: flex; gap: 8px; margin: 22px 0 16px; }
+input {
+  flex: 1; min-width: 0; padding: 12px 14px; font: inherit; color: inherit;
+  background: rgba(0,0,0,.25); border: 1px solid rgba(255,255,255,.14); border-radius: 12px;
+}
+button { font: inherit; cursor: pointer; border: 0; }
+form button { padding: 0 20px; border-radius: 12px; font-weight: 600; color: #06121f; background: #38bdf8; }
+form button:hover { background: #7dd3fc; }
+input:focus-visible, button:focus-visible { outline: 2px solid #38bdf8; outline-offset: 2px; }
+
+ul { list-style: none; display: grid; gap: 8px; }
+li { display: flex; align-items: center; gap: 12px; padding: 12px 14px; background: rgba(255,255,255,.05); border-radius: 12px; }
+.check { width: 22px; height: 22px; flex: none; border-radius: 50%; border: 2px solid #5b6b8a; background: none; color: #06121f; font-weight: 700; }
+li.done .check { background: #34d399; border-color: #34d399; }
+li span { flex: 1; overflow-wrap: anywhere; }
+li.done span { color: #7c8aa5; text-decoration: line-through; }
+.delete { background: none; color: #7c8aa5; font-size: 1.3rem; }
+.delete:hover { color: #f87171; }
+
+footer { display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 8px; margin-top: 22px; padding-top: 18px; border-top: 1px solid rgba(255,255,255,.1); }
+footer small { display: block; color: #7c8aa5; }
+footer strong { font-size: .9rem; overflow-wrap: anywhere; }

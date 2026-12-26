@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>TaskDock</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="card">
+    <header>
+      <h1>Task<span>Dock</span></h1>
+      <p id="summary">Loading tasks…</p>
+      <div class="progress"><div id="bar"></div></div>
+    </header>
+
+    <form id="form">
+      <input id="title" placeholder="Add a new task" maxlength="120" autocomplete="off" aria-label="New task" required>
+      <button>Add</button>
+    </form>
+
+    <ul id="list"></ul>
+
+    <footer>
+      <div><small>Host</small><strong id="host">-</strong></div>
+      <div><small>Node</small><strong id="node">-</strong></div>
+      <div><small>Uptime</small><strong id="uptime">-</strong></div>
+    </footer>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>

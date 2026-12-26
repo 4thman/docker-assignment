@@ -1,0 +1,9 @@
+{
+  "name": "taskdock",
+  "version": "1.0.0",
+  "description": "A simple Node.js task app, ready to containerise",
+  "main": "server.js",
+  "scripts": { "start": "node server.js" },
+  "engines": { "node": ">=18" },
+  "dependencies": { "express": "^4.21.2" }
+}

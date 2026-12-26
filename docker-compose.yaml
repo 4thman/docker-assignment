@@ -1,0 +1,8 @@
+services:
+  taskdock:
+    build: .
+    image: david-taskdock:v1
+    container_name: taskdock
+    ports:
+      - "3000:3000"
+    restart: unless-stopped
