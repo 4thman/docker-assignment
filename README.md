@@ -3,7 +3,7 @@
 A lightweight Node.js and Express task app, containerised with Docker, run with Docker Compose and published to Docker Hub.
 
 **Docker Hub image:** [`4thman/taskdock:v1`](https://hub.docker.com/r/4thman/taskdock)
-
+**Docker Hub repo:** https://hub.docker.com/r/4thman/taskdock
 ## Features
 - Add, complete and delete tasks, with a progress bar
 - Shows the host (container ID), Node version and uptime
@@ -87,7 +87,7 @@ services:
 
 ## Publishing to Docker Hub
 
-Create a public repository named `taskdock` on Docker Hub, then:
+Created a public repository named `taskdock` on Docker Hub, then:
 
 ```bash
 docker login
