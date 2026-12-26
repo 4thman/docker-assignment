@@ -1,8 +1,19 @@
 services:
   taskdock:
     build: .
-    image: david-taskdock:v1
+    image: david-taskdock:v2
     container_name: taskdock
     ports:
       - "3000:3000"
+    volumes:
+      - taskdock_data:/app/data
+    networks:
+      - taskdock_net
     restart: unless-stopped
+
+volumes:
+  taskdock_data:
+
+networks:
+  taskdock_net:
+    driver: bridge

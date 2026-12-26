@@ -2,8 +2,10 @@
 
 A lightweight Node.js and Express task app, containerised with Docker, run with Docker Compose and published to Docker Hub.
 
-**Docker Hub image:** [`4thman/taskdock:v1`](https://hub.docker.com/r/4thman/taskdock)
-**Docker Hub repo:** https://hub.docker.com/r/4thman/taskdock
+**Docker Hub repository:** https://hub.docker.com/r/4thman/taskdock
+
+**Docker Hub image:** `4thman/taskdock:v2`
+
 ## Features
 - Add, complete and delete tasks, with a progress bar
 - Shows the host (container ID), Node version and uptime
@@ -35,7 +37,7 @@ ts-ass/
 ## Quick start from Docker Hub
 
 ```bash
-docker run -d -p 3000:3000 --name taskdock 4thman/taskdock:v1
+docker run -d -p 3000:3000 --name taskdock 4thman/taskdock:v2
 ```
 
 Open http://localhost:3000
@@ -55,22 +57,42 @@ docker compose down            # stop and remove
 services:
   taskdock:
     build: .
-    image: david-taskdock:v1
+    image: david-taskdock:v2
     container_name: taskdock
     ports:
       - "3000:3000"
+    volumes:
+      - taskdock_data:/app/data
+    networks:
+      - taskdock_net
     restart: unless-stopped
+
+volumes:
+  taskdock_data:
+
+networks:
+  taskdock_net:
+    driver: bridge
 ```
 
 | Setting | Meaning |
 |---|---|
-| `services` | The containers that make up the application |
-| `taskdock` | Name of this service |
-| `build: .` | Build from the Dockerfile in the current folder |
-| `image` | Name and tag given to the built image |
-| `container_name` | Name of the running container |
+| `build` / `image` | Build from the Dockerfile and tag the image |
 | `ports` | Maps port 3000 on the computer to port 3000 in the container |
-| `restart: unless-stopped` | Restarts the container after a crash or Docker restart, unless you stopped it |
+| `volumes` | Named volume that keeps tasks when the container is recreated |
+| `networks` | Custom bridge network for the app |
+| `restart: unless-stopped` | Restarts the container unless you stopped it |
+
+## Volume and network
+
+Tasks are saved to `/app/data/tasks.json` on the `taskdock_data` volume. Compose prefixes the folder name, giving `ts-ass_taskdock_data` and `ts-ass_taskdock_net`.
+
+```bash
+docker volume ls
+docker network ls
+```
+
+`docker compose down` keeps the volume. `docker compose down -v` deletes it and the saved tasks.
 
 ## API
 
@@ -83,19 +105,19 @@ services:
 | GET | `/api/info` | Host, Node version and uptime |
 | GET | `/health` | Health check |
 
-> Tasks are stored in memory, so they reset when the container restarts.
-
 ## Publishing to Docker Hub
 
-Created a public repository named `taskdock` on Docker Hub, then:
+Create a public repository named `taskdock` on Docker Hub, then:
 
 ```bash
 docker login
-docker tag david-taskdock:v1 4thman/taskdock:v1
-docker push 4thman/taskdock:v1
+docker tag david-taskdock:v2 4thman/taskdock:v2
+docker push 4thman/taskdock:v2
 ```
 
 ## Screenshots
+
+These were taken with version 1, before the volume and custom network were added.
 
 ### Docker 1: Build and start with Compose
 ![Build and start with Compose](screenshots/docker_1.png)
@@ -128,7 +150,7 @@ docker push 4thman/taskdock:v1
 ![Project files](screenshots/docker_10.png)
 
 ### Docker 11: Volumes and networks
-Compose created the `ts-ass_default` network. TaskDock uses no volume; the one listed belongs to another project.
+Version 1 used the default `ts-ass_default` network and no volume.
 
 ![Volumes and networks](screenshots/docker_11.png)
 
